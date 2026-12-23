@@ -3,7 +3,7 @@
 if [[ -z "${GITHUB_TAG}" ]]; then
     echo "Building ksnip with latest version of kImageAnnotator"
 
-    git clone --depth 1 https://github.com/ksnip/kImageAnnotator.git
+    git clone --depth 1 --branch fix/straight-lines-without-shadow https://github.com/ksnip/kImageAnnotator.git
 else
     KIMAGEANNOTATOR_VERSION=$(grep "set.*KIMAGEANNOTATOR_MIN_VERSION" CMakeLists.txt | egrep -o "${VERSION_REGEX}")
     echo "Building ksnip with kImageAnnotator version ${KIMAGEANNOTATOR_VERSION}"
